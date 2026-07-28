@@ -1,18 +1,35 @@
 import { useEffect, useState } from "react";
+const course = [
+  { id: 1, name: "HTML CSS" },
+  { id: 2, name: "ReactJS" },
+  { id: 3, name: "FULLSTACK" },
+];
 function Content() {
-  const [avatar, setAvatar] = useState();
+  const [lessonId, setLessonId] = useState(1);
   useEffect(() => {
-    return () => avatar && URL.revokeObjectURL(avatar.preview);
-  }, [avatar]);
-  const handelPreviewAvatar = (e) => {
-    const file = e.target.files[0];
-    file.preview = URL.createObjectURL(file);
-    setAvatar(file);
-  };
+    const handelComment = ({ detail }) => {
+      console.log(detail);
+    };
+    window.addEventListener(`lesson-${lessonId}`, handelComment);
+    return () => {
+      window.removeEventListener(`lesson-${lessonId}`, handelComment);
+    };
+  });
   return (
     <div className="content">
-      <input type="file" onChange={handelPreviewAvatar} />
-      {avatar && <img src={avatar.preview} alt="" width="80%" />}
+      <ul>
+        {course.map((course) => (
+          <li
+            key={course.id}
+            style={{ color: lessonId === course.id ? "red" : "#333" }}
+            onClick={() => {
+              setLessonId(course.id);
+            }}
+          >
+            {course.name}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
