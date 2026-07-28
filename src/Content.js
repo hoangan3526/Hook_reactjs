@@ -1,35 +1,27 @@
-import { useEffect, useState } from "react";
-const course = [
-  { id: 1, name: "HTML CSS" },
-  { id: 2, name: "ReactJS" },
-  { id: 3, name: "FULLSTACK" },
-];
+import { useState, useEffect, useRef } from "react";
+
 function Content() {
-  const [lessonId, setLessonId] = useState(1);
+  const [count, setCount] = useState(60);
+  const timeId = useRef();
+  const prev = useRef();
   useEffect(() => {
-    const handelComment = ({ detail }) => {
-      console.log(detail);
-    };
-    window.addEventListener(`lesson-${lessonId}`, handelComment);
-    return () => {
-      window.removeEventListener(`lesson-${lessonId}`, handelComment);
-    };
-  });
+    prev.current = count;
+  }, [count]);
+  const handelStart = () => {
+    timeId.current = setInterval(() => {
+      setCount((prev) => prev - 1);
+    }, 1000);
+  };
+  const handelStop = () => {
+    clearInterval(timeId.current);
+  };
+  console.log(count, prev.current);
+
   return (
     <div className="content">
-      <ul>
-        {course.map((course) => (
-          <li
-            key={course.id}
-            style={{ color: lessonId === course.id ? "red" : "#333" }}
-            onClick={() => {
-              setLessonId(course.id);
-            }}
-          >
-            {course.name}
-          </li>
-        ))}
-      </ul>
+      <h1>{count}</h1>
+      <button onClick={handelStart}>Start</button>
+      <button onClick={handelStop}>Stop</button>
     </div>
   );
 }
