@@ -1,59 +1,79 @@
-import { useMemo, useState } from "react";
+import { useReducer, useRef } from "react";
+const initState = {
+  job: "",
+  jobs: [],
+};
+const SET_JOB = "SET_JOB";
+const ADD_JOB = "ADD_JOB";
+const DELETE_JOB = "DELETE_JOB";
 
-function Content() {
-  const [name, setName] = useState("");
-  const [price, setPrice] = useState("");
-  const [products, setProduct] = useState([]);
-
-  const handelClick = () => {
-    // Dùng callback (prev) để cập nhật mảng an toàn
-    setProduct((prev) => [
-      ...prev,
-      {
-        name,
-        price: +price,
-      },
-    ]);
-
-    // Xóa trắng ô nhập để gõ sản phẩm tiếp theo
-    setName("");
-    setPrice("");
+const setJob = (payload) => {
+  return {
+    type: SET_JOB,
+    payload,
   };
+};
+const addJob = (payload) => {
+  return {
+    type: ADD_JOB,
+    payload,
+  };
+};
+const deleteJob = (payload) => {
+  return {
+    type: DELETE_JOB,
+    payload,
+  };
+};
+const reducer = (state, action) => {
+  switch (action.type) {
+    case SET_JOB:
+      return { ...state, job: action.payload };
 
-  const total = useMemo(() => {
-    const result = products.reduce((acc, currentItem) => {
-      console.log("tinh toan lai");
-
-      // Phải lấy acc + với currentItem.price (giá của sản phẩm)
-      return acc + currentItem.price;
-    }, 0);
-
-    return result;
-  }, [products]);
-
+    case ADD_JOB:
+      return {
+        ...state,
+        jobs: [...state.jobs, action.payload],
+      };
+    case DELETE_JOB:
+      return {
+        ...state,
+        jobs: [...state.jobs].filter((item, index) => index !== action.payload),
+      };
+    default:
+      return new console.error("defau invalit");
+  }
+};
+function Content() {
+  const [state, dispatch] = useReducer(reducer, initState);
+  const { job, jobs } = state;
+  const inRef = useRef();
+  console.log(state);
+  const handelClick = () => {
+    dispatch(addJob(job));
+    dispatch(setJob(""));
+    inRef.current.focus();
+  };
+  const handelDelete = (index) => {
+    return dispatch(deleteJob(index));
+  };
   return (
     <div className="content" style={{ padding: 20 }}>
       <input
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        placeholder="Tên sản phẩm..."
+        ref={inRef}
+        value={job}
+        onChange={(e) => {
+          dispatch(setJob(e.target.value));
+        }}
+        placeholder="Nhap cong viec"
       />
-      <br />
-      <input
-        value={price}
-        onChange={(e) => setPrice(e.target.value)}
-        placeholder="Giá tiền..."
-      />
-      <br />
-      <button onClick={handelClick}>Add</button>
-      <br />
-
-      <h3>Total: {total}</h3>
-
+      <button onClick={handelClick}>add</button>
       <ul>
-        {products.map((item, index) => (
+        {jobs.map((job, index) => (
           <li key={index}>
-            {item.name} - {item.price}
+            {job}
+
+            <span onClick={() => handelDelete(index)}>&times;</span>
           </li>
         ))}
       </ul>

@@ -1,0 +1,38 @@
+import { useReducer } from "react";
+const initState = {
+  job: "",
+  jobs: [],
+};
+const SET_JOB = "SET_JOB";
+// const ADD_JOB = "ADD_JOB";
+// const DELETE_JOB = "DELETE_JOB";
+
+const setJob = (payload) => {
+  return {
+    type: SET_JOB,
+    payload,
+  };
+};
+const reducer = (initState, action) => {
+  console.log(initState);
+};
+function Content() {
+  const [state, dispatch] = useReducer(reducer, initState);
+  console.log(state);
+
+  return (
+    <div className="content" style={{ padding: 20 }}>
+      <input
+        value={state}
+        onChange={(e) => {
+          setJob(e.target.value);
+        }}
+        placeholder="Nhap cong viec"
+      />
+      <button>add</button>
+      <ul></ul>
+    </div>
+  );
+}
+
+export default Content;
