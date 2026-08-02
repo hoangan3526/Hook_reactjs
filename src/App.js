@@ -1,13 +1,19 @@
-import { useState } from "react";
-
 import Content from "./Content";
+import { createContext, useState } from "react";
+import "./App.css";
+export const themeContext = createContext();
 function App() {
-  const [click, setClick] = useState("");
+  const [theme, setTheme] = useState("dark");
+  const toggleTheme = () => {
+    setTheme(theme === "dark" ? "light" : "dark");
+  };
   return (
-    <div className="App" style={{ padding: 20 }}>
-      <button onClick={() => setClick(!click)}>Show</button>
-      {click && <Content />}
-    </div>
+    <themeContext.Provider value={theme}>
+      <div className="App" style={{ padding: 20 }}>
+        <button onClick={toggleTheme}>Toggle theme</button>
+        {<Content theme={theme} />}
+      </div>
+    </themeContext.Provider>
   );
 }
 
