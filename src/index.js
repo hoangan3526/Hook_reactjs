@@ -3,24 +3,26 @@ import ReactDOM from "react-dom/client";
 import "./index.css";
 import App from "./App";
 import reportWebVitals from "./reportWebVitals";
-
+import { StoreProvider } from "./Store";
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
-function emitComment(id) {
-  setInterval(() => {
-    window.dispatchEvent(
-      new CustomEvent(`lesson-${id}`, {
-        detail: `noi dung comment cua ${id}`,
-      }),
-    );
-  }, 2000);
-}
-emitComment(1);
-emitComment(2);
-emitComment(3);
+// function emitComment(id) {
+//   setInterval(() => {
+//     window.dispatchEvent(
+//       new CustomEvent(`lesson-${id}`, {
+//         detail: `noi dung comment cua ${id}`,
+//       }),
+//     );
+//   }, 2000);
+// }
+// emitComment(1);
+// emitComment(2);
+// emitComment(3);
 root.render(
   <React.StrictMode>
-    <App />
+    <StoreProvider>
+      <App />
+    </StoreProvider>
   </React.StrictMode>,
 );
 

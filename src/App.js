@@ -1,20 +1,28 @@
-import Content from "./Content";
-import { createContext, useState } from "react";
-import "./App.css";
-export const themeContext = createContext();
+import { useStore } from "./Store";
+import { action } from "./Store";
+
 function App() {
-  const [theme, setTheme] = useState("dark");
-  const toggleTheme = () => {
-    setTheme(theme === "dark" ? "light" : "dark");
+  const [state, dispatch] = useStore();
+  const { todos, todoInput } = state;
+  console.log(todoInput);
+  const handelAddTodo = () => {
+    dispatch(action.AddTodo(todoInput));
   };
   return (
-    <themeContext.Provider value={theme}>
-      <div className="App" style={{ padding: 20 }}>
-        <button onClick={toggleTheme}>Toggle theme</button>
-        {<Content theme={theme} />}
-      </div>
-    </themeContext.Provider>
+    <div>
+      <input
+        value={todoInput}
+        placeholder="Todo Enter..."
+        onChange={(e) => dispatch(action.setTodoInput(e.target.value))}
+      />
+      <button onClick={handelAddTodo}>ADD</button>
+
+      <ul>
+        {todos.map((item, index) => (
+          <li key={index}>{item}</li>
+        ))}
+      </ul>
+    </div>
   );
 }
-
 export default App;
